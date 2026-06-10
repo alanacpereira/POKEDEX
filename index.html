@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POKEDEX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg"></div>
+
+    <main class="app">
+        <div class="top">
+            <div class="pokedex-hardware">
+                <span class="led-main-blue"></span>
+                <div class="leds-status">
+                    <span class="led red"></span>
+                    <span class="led yellow"></span>
+                    <span class="led green"></span>
+                </div>
+            </div>
+            <div class="logo">
+                <span class="tag">Pokedex</span>
+                <h1>Pokedex Oficial</h1>
+            </div>
+        </div>
+
+        <header class="hd">
+            <div class="intro">
+                <p>Use a busca ou navegue pelos pokémons para sentir a aventura como no anime.</p>
+            </div>
+            <div class="search">
+                <input type="text" id="search" placeholder="Digite nome ou ID" />
+                <button id="search-button" type="button">Buscar</button>
+            </div>
+        </header>
+
+        <div class="audio-player">
+            <button id="audio-toggle" type="button">Tocar música</button>
+            <span class="audio-note">🎵 Escute a abertura de Pokémon</span>
+        </div>
+
+        <iframe id="bg-audio-sc" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/user-477345683/pokemon-original-theme-song&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false" style="display: none;"></iframe>
+
+        <section class="card">
+            <div class="visual">
+                <div class="frame">
+                    <img id="pokemon-image" src="" alt="Imagem do Pokémon" />
+                </div>
+                
+                <div class="fan-features">
+                    <button id="cry-button" type="button" title="Ouvir som do Pokémon">🔊 Ouvir Grito</button>
+                    <button id="shiny-button" type="button" title="Alternar versão rara">✨ Versão Shiny</button>
+                    <button id="battle-select-btn" type="button" title="Escolher este Pokémon para batalhar">🃏 Usar na Batalha</button>
+                </div>
+
+                <div class="label">
+                    <span id="poke-id" class="poke-id">#000</span>
+                    <span id="poke-name" class="poke-name">-</span>
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="row">
+                    <div>
+                        <h2>Tipo</h2>
+                        <div id="types" class="types"></div>
+                    </div>
+                    <div>
+                        <h2>Características</h2>
+                        <p><strong>Altura:</strong> <span id="height">-</span></p>
+                        <p><strong>Peso:</strong> <span id="weight">-</span></p>
+                    </div>
+                </div>
+
+                <div class="desc">
+                    <h2>Descrição</h2>
+                    <p id="flavor-text">Abra a Pokedex e descubra o Pokémon como se estivesse na série.</p>
+                    <div class="meta">
+                        <span id="poke-gen">-</span>
+                        <span id="poke-habitat">-</span>
+                    </div>
+                </div>
+
+                <div class="row full">
+                    <div>
+                        <h2>Habilidades</h2>
+                        <ul id="abilities" class="ability"></ul>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <h2>Status Base</h2>
+                    <div id="poke-stats" class="grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="btns">
+            <button id="prev-button" type="button">Anterior</button>
+            <button id="next-button" type="button">Próximo</button>
+        </div>
+
+        <hr class="divider">
+        <section class="battle-arena">
+            <h2>⚔️ Arena de Batalha de Cartas</h2>
+            <div class="battle-slots">
+                <div id="slot-1" class="battle-slot empty">
+                    <p>Busque um Pokémon acima e clique em "Usar na Batalha" para o Slot 1</p>
+                </div>
+                <div class="vs-container">
+                    <span class="vs-text">VS</span>
+                    <button id="start-battle-btn" type="button" disabled>Iniciar Confronto!</button>
+                </div>
+                <div id="slot-2" class="battle-slot empty">
+                    <p>Busque outro Pokémon acima e clique em "Usar na Batalha" para o Slot 2</p>
+                </div>
+            </div>
+            <div id="battle-log" class="battle-log" style="display: none;">
+                <h3>📜 Histórico do Combate</h3>
+                <div id="log-text"></div>
+            </div>
+        </section>
+
+        <p id="pokemon-error" class="error"></p>
+    </main>
+
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
